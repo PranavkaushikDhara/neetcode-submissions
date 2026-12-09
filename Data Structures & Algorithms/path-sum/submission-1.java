@@ -14,26 +14,26 @@
  * }
  */
 class Solution {
+    public boolean result = false;
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        if(root == null){
-            return false;
-        }
-        return hasPathSum(root,targetSum,0);
+        dfs(root,targetSum,0);
+        return result;
     }
 
-    public boolean hasPathSum(TreeNode node, int targetSum, int currentSum){
-        if(node == null){
-            return false;
+    public void dfs(TreeNode node, int target, int sum){
+        if(node==null){
+            return;
         }
-        if(node.left==null && node.right == null){
-            if(currentSum + node.val == targetSum){
-                return true;
-            } 
-            return false;
+        if(node.left == null && node.right == null){
+            if(sum+node.val==target){
+                result = true;
+                return;
+            }
         }
-        boolean left = hasPathSum(node.left,targetSum,currentSum+node.val);
-        boolean right = hasPathSum(node.right,targetSum,currentSum+node.val);
-
-        return left || right;
-    }
+        dfs(node.left,target,sum+node.val);
+        if(result == true){
+            return;
+        }
+        dfs(node.right,target,sum+node.val);
+    } 
 }
